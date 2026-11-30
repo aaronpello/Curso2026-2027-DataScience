@@ -1,0 +1,77 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix am: <https://w3id.org/airmove-madrid/ontology/AirMove#> .
+
+<#TrafficPointMapping>
+    rml:logicalSource [
+        rml:source "csv/ubicacion-puntos-updated.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+
+    rr:subjectMap [
+        rr:template "https://w3id.org/airmove-madrid/resource/TrafficMeasurementPoint/{id}" ;
+        rr:class am:TrafficMeasurementPoint
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:trafficPointId ;
+        rr:objectMap [
+            rml:reference "id" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:hasName ;
+        rr:objectMap [ rml:reference "nombre" ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:latitude ;
+        rr:objectMap [
+            rml:reference "latitud" ;
+            rr:datatype xsd:decimal
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:longitude ;
+        rr:objectMap [
+            rml:reference "longitud" ;
+            rr:datatype xsd:decimal
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:locatedInDistrict ;
+        rr:objectMap [
+            rr:template "https://w3id.org/airmove-madrid/resource/District/{distrito}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#DistrictMapping>
+    rml:logicalSource [
+        rml:source "csv/ubicacion-puntos-updated.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+
+    rr:subjectMap [
+        rr:template "https://w3id.org/airmove-madrid/resource/District/{distrito}" ;
+        rr:class am:District
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:districtCode ;
+        rr:objectMap [
+            rml:reference "distrito" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:districtName ;
+        rr:objectMap [ rml:reference "nombre_distrito" ]
+    ] .
