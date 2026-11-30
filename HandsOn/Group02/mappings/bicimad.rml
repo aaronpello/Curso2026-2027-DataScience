@@ -1,0 +1,160 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix bme: <http://www.bicimadexplorer.es/ontology/bicimad#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+@base <http://www.bicimadexplorer.es/mappings/bicimad> .
+
+<#StationMapping>
+    a rr:TriplesMap ;
+
+    rml:logicalSource [
+        rml:source "csv/bikestationbicimad_csv-updated.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+
+    rr:subjectMap [
+        rr:template "http://www.bicimadexplorer.es/resource/station/{number}" ;
+        rr:termType rr:IRI ;
+        rr:class bme:Station
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [
+            rml:reference "Name" ;
+            rr:termType rr:Literal ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:objectId ;
+        rr:objectMap [
+            rml:reference "OBJECTID" ;
+            rr:termType rr:Literal ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:stationNumber ;
+        rr:objectMap [
+            rml:reference "number" ;
+            rr:termType rr:Literal ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:stationName ;
+        rr:objectMap [
+            rml:reference "Name" ;
+            rr:termType rr:Literal ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:totalDocks ;
+        rr:objectMap [
+            rml:reference "TotalBases" ;
+            rr:termType rr:Literal ;
+            rr:datatype xsd:nonNegativeInteger
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:isActive ;
+        rr:objectMap [
+            rml:reference "Activate" ;
+            rr:termType rr:Literal ;
+            rr:datatype xsd:boolean
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:isUnavailable ;
+        rr:objectMap [
+            rml:reference "NoAvailable" ;
+            rr:termType rr:Literal ;
+            rr:datatype xsd:boolean
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:hasAddress ;
+        rr:objectMap [
+            rr:template "http://www.bicimadexplorer.es/resource/address/{number}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:hasLocation ;
+        rr:objectMap [
+            rr:template "http://www.bicimadexplorer.es/resource/location/{number}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:hasStatus ;
+        rr:objectMap [
+            rr:template "http://www.bicimadexplorer.es/resource/status/{State}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate bme:hasOccupancyLevel ;
+        rr:objectMap [
+            rr:template "http://www.bicimadexplorer.es/resource/occupancy/{Ligth}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#AddressMap> a rr:TriplesMap;
+  rml:logicalSource [ rml:source "csv/bikestationbicimad_csv-updated.csv"; rml:referenceFormulation ql:CSV ];
+  rr:subjectMap [ rr:template "http://www.bicimadexplorer.es/resource/address/{number}"; rr:class bme:Address ];
+  rr:predicateObjectMap [ rr:predicate rdfs:label;
+    rr:objectMap [ rml:reference "Address"; rr:termType rr:Literal; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [ rr:predicate bme:streetAddress;
+    rr:objectMap [ rml:reference "Address"; rr:termType rr:Literal; rr:datatype xsd:string ]
+  ] .
+
+<#LocationMap> a rr:TriplesMap;
+  rml:logicalSource [ rml:source "csv/bikestationbicimad_csv-updated.csv"; rml:referenceFormulation ql:CSV ];
+  rr:subjectMap [ rr:template "http://www.bicimadexplorer.es/resource/location/{number}"; rr:class bme:Location ];
+  rr:predicateObjectMap [ rr:predicate rdfs:label;
+    rr:objectMap [ rr:template "Location of station {number}"; rr:termType rr:Literal; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [ rr:predicate bme:longitude;
+    rr:objectMap [ rml:reference "POINT_X"; rr:termType rr:Literal; rr:datatype xsd:decimal ]
+  ];
+  rr:predicateObjectMap [ rr:predicate bme:latitude;
+    rr:objectMap [ rml:reference "POINT_Y"; rr:termType rr:Literal; rr:datatype xsd:decimal ]
+  ] .
+
+<#StationStatusMap> a rr:TriplesMap;
+  rml:logicalSource [ rml:source "csv/bikestationbicimad_csv-updated.csv"; rml:referenceFormulation ql:CSV ];
+  rr:subjectMap [ rr:template "http://www.bicimadexplorer.es/resource/status/{State}"; rr:class bme:StationStatus ];
+  rr:predicateObjectMap [ rr:predicate rdfs:label;
+    rr:objectMap [ rml:reference "State"; rr:termType rr:Literal; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [ rr:predicate bme:statusCode;
+    rr:objectMap [ rml:reference "State"; rr:termType rr:Literal; rr:datatype xsd:string ]
+  ] .
+
+<#OccupancyLevelMap> a rr:TriplesMap;
+  rml:logicalSource [ rml:source "csv/bikestationbicimad_csv-updated.csv"; rml:referenceFormulation ql:CSV ];
+  rr:subjectMap [ rr:template "http://www.bicimadexplorer.es/resource/occupancy/{Ligth}"; rr:class bme:OccupancyLevel ];
+  rr:predicateObjectMap [ rr:predicate rdfs:label;
+    rr:objectMap [ rr:template "Occupancy level {Ligth}"; rr:termType rr:Literal; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [ rr:predicate bme:occupancyCode;
+    rr:objectMap [ rml:reference "Ligth"; rr:termType rr:Literal; rr:datatype xsd:nonNegativeInteger ]
+  ] .
