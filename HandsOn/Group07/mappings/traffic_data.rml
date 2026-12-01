@@ -1,0 +1,72 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix am: <https://w3id.org/airmove-madrid/ontology/AirMove#> .
+
+<#TrafficObservationMapping>
+    rml:logicalSource [
+        rml:source "csv/historico-datos-trafico-updated.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+
+    rr:subjectMap [
+        rr:template "https://w3id.org/airmove-madrid/resource/TrafficObservation/{id}-{fecha}" ;
+        rr:class am:TrafficObservation
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:observedAtPoint ;
+        rr:objectMap [
+            rr:template "https://w3id.org/airmove-madrid/resource/TrafficMeasurementPoint/{id}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:observationDateTime ;
+        rr:objectMap [
+            rml:reference "fecha" ;
+            rr:datatype xsd:dateTime
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:intensity ;
+        rr:objectMap [
+            rml:reference "intensidad" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:occupancy ;
+        rr:objectMap [
+            rml:reference "ocupacion" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:load ;
+        rr:objectMap [
+            rml:reference "carga" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:averageSpeed ;
+        rr:objectMap [
+            rml:reference "vmed" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate am:integrationPeriod ;
+        rr:objectMap [
+            rml:reference "periodo_integracion" ;
+            rr:datatype xsd:integer
+        ]
+    ] .
