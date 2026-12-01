@@ -1,12 +1,29 @@
-# Hands-On 3 - Self-Assessment (Group 10)
+# Hands-on assignment 3 – Self assessment
 
-## Dataset e Historial
+## Checklist
 
-* **Dataset original:** `csv/relacion-monumentos.csv`
-* **Dataset limpio:** `csv/relacion-monumentos-updated.csv`
-* **Historial de operaciones:** `openrefine/operations.json`
+**Every resource described in the CSV file:**
 
-## Resumen de transformaciones
+- [x] Has a unique identifier in a column (not an auto-increased integer)
+- [x] Is related to a class in the ontology
+
+**Every class in the ontology:**
+
+- [x] Is related to a resource described in the CSV file
+
+**Every column in the CSV file:**
+
+- [x] Is trimmed
+- [x] Is properly encoded (e.g., dates, booleans)
+- [x] Is related to a property in the ontology
+
+**Every property in the ontology:**
+
+- [x] Is related to a column in the CSV file
+
+## Comments on the self-assessment
+
+### Resumen de transformaciones
 
 Se han realizado las siguientes operaciones usando transformaciones estándar en OpenRefine y transformaciones personalizadas:
 
@@ -25,10 +42,3 @@ Se han realizado las siguientes operaciones usando transformaciones estándar en
 7. **Normalización de municipios y localidades:** En `poblacion_municipio` y `poblacion_localidad` se movieron los artículos entre paréntesis al principio del nombre (por ejemplo, `Burgo de Osma (El)` → `El Burgo de Osma`).
 
 8. **Limpieza general de espacios:** Se eliminaron espacios iniciales, finales y dobles en las columnas de texto principales (`nombre`, `tipoMonumento`, `calle`, `clasificacion`, `periodoHistorico` y nombres de población).
-
-## Lista de comprobación
-
-- [x] Historial de operaciones exportado en `openrefine/operations.json`.
-- [x] Dataset limpio exportado en `csv/relacion-monumentos-updated.csv`.
-- [x] Dataset original conservado en `csv/relacion-monumentos.csv`.
-- [x] Autoevaluación completada en `selfAssessmentHandsOn3.md`.
